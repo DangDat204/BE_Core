@@ -1,0 +1,3349 @@
+{
+  "info": {
+    "name": "Driver Management System - Backend Core API",
+    "description": "API CRUD co ban cho backend core (Spring Boot + JPA + PostgreSQL). Chay Auth > Login truoc de lay token, Postman se tu luu vao bien {{token}} qua script o request Login.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const json = pm.response.json();",
+                  "    if (json.data && json.data.token) {",
+                  "        pm.collectionVariables.set('token', json.data.token);",
+                  "        console.log('Token saved to {{token}}');",
+                  "    }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"manager01\",\n  \"password\": \"password123\",\n  \"role\": \"MANAGER\"\n}"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Accounts",
+      "item": [
+        {
+          "name": "Get All Accounts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/accounts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "accounts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Account By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/accounts/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "accounts",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Account Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/accounts/:id/status?status=LOCKED",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "accounts",
+                ":id",
+                "status?status=LOCKED"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Account Role",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/accounts/:id/role?role=MANAGER",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "accounts",
+                ":id",
+                "role?role=MANAGER"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Account (soft delete)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/accounts/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "accounts",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Addresses",
+      "item": [
+        {
+          "name": "Get All Addresses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/addresses",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "addresses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Addresses By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/addresses/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "addresses",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Addresses",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/addresses",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "addresses"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"exactAddress\": \"123 Nguyen Trai\",\n  \"commune\": \"Thanh Xuan Trung\",\n  \"province\": \"Ha Noi\",\n  \"lat\": 21.0028,\n  \"lng\": 105.808\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Addresses",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/addresses/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "addresses",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"exactAddress\": \"123 Nguyen Trai\",\n  \"commune\": \"Thanh Xuan Trung\",\n  \"province\": \"Ha Noi\",\n  \"lat\": 21.0028,\n  \"lng\": 105.808\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Addresses",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/addresses/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "addresses",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Staff",
+      "item": [
+        {
+          "name": "Get All Staff",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/staff",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "staff"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Staff By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/staff/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "staff",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Staff",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/staff",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "staff"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Van A\",\n  \"lastName\": \"Nguyen\",\n  \"dateOfBirth\": \"1995-05-20\",\n  \"gender\": \"MALE\",\n  \"email\": \"vana@example.com\",\n  \"phone\": \"0901234567\",\n  \"address\": {\n    \"id\": \"<address_id>\"\n  },\n  \"account\": {\n    \"id\": \"<account_id>\"\n  }\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Staff",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/staff/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "staff",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Van A\",\n  \"lastName\": \"Nguyen\",\n  \"dateOfBirth\": \"1995-05-20\",\n  \"gender\": \"MALE\",\n  \"email\": \"vana@example.com\",\n  \"phone\": \"0901234567\",\n  \"address\": {\n    \"id\": \"<address_id>\"\n  },\n  \"account\": {\n    \"id\": \"<account_id>\"\n  }\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Staff",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/staff/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "staff",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Devices",
+      "item": [
+        {
+          "name": "Get All Devices",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/devices",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "devices"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Devices By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/devices/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "devices",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Devices",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/devices",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "devices"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"deviceStatus\": \"ACTIVE\",\n  \"startTime\": \"2026-07-12T00:00:00\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Devices",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/devices/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "devices",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"deviceStatus\": \"ACTIVE\",\n  \"startTime\": \"2026-07-12T00:00:00\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Devices",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/devices/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "devices",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Vehicle Types",
+      "item": [
+        {
+          "name": "Get All Vehicle Types",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vehicle-types",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicle-types"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Vehicle Types By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vehicle-types/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicle-types",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Vehicle Types",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vehicle-types",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicle-types"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 4,\n  \"code\": \"MINIBUS\",\n  \"name\": \"Xe mini bus\",\n  \"capacity\": 16\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Vehicle Types",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vehicle-types/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicle-types",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 4,\n  \"code\": \"MINIBUS\",\n  \"name\": \"Xe mini bus\",\n  \"capacity\": 16\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Vehicle Types",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vehicle-types/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicle-types",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "License Classes",
+      "item": [
+        {
+          "name": "Get All License Classes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/license-classes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "license-classes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get License Classes By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/license-classes/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "license-classes",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create License Classes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/license-classes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "license-classes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 6,\n  \"code\": \"F\",\n  \"name\": \"Hang F\",\n  \"capacity\": 0\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update License Classes",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/license-classes/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "license-classes",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 6,\n  \"code\": \"F\",\n  \"name\": \"Hang F\",\n  \"capacity\": 0\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete License Classes",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/license-classes/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "license-classes",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Vehicles",
+      "item": [
+        {
+          "name": "Get All Vehicles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vehicles",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicles"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Vehicles By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vehicles/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicles",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Vehicles",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vehicles",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicles"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plateNumber\": \"51A-12345\",\n  \"vin\": \"VIN0001234567\",\n  \"capacity\": 45,\n  \"vehicleType\": {\n    \"id\": 1\n  },\n  \"status\": \"AVAILABLE\",\n  \"device\": {\n    \"id\": \"<device_id>\"\n  },\n  \"odometerKm\": 1000.5\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Vehicles",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vehicles/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicles",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plateNumber\": \"51A-12345\",\n  \"vin\": \"VIN0001234567\",\n  \"capacity\": 45,\n  \"vehicleType\": {\n    \"id\": 1\n  },\n  \"status\": \"AVAILABLE\",\n  \"device\": {\n    \"id\": \"<device_id>\"\n  },\n  \"odometerKm\": 1000.5\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Vehicles",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vehicles/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicles",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Maintenance Records",
+      "item": [
+        {
+          "name": "Get All Maintenance Records",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/maintenance-records",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "maintenance-records"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Maintenance Records By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/maintenance-records/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "maintenance-records",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Maintenance Records",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/maintenance-records",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "maintenance-records"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicle\": {\n    \"id\": \"<vehicle_id>\"\n  },\n  \"dateMaintenanceRecord\": \"2026-07-01\",\n  \"description\": \"Thay dau, kiem tra phanh\",\n  \"cost\": 500000\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Maintenance Records",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/maintenance-records/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "maintenance-records",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicle\": {\n    \"id\": \"<vehicle_id>\"\n  },\n  \"dateMaintenanceRecord\": \"2026-07-01\",\n  \"description\": \"Thay dau, kiem tra phanh\",\n  \"cost\": 500000\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Maintenance Records",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/maintenance-records/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "maintenance-records",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Fuel Logs",
+      "item": [
+        {
+          "name": "Get All Fuel Logs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/fuel-logs",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fuel-logs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Fuel Logs By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/fuel-logs/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fuel-logs",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Fuel Logs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/fuel-logs",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fuel-logs"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicle\": {\n    \"id\": \"<vehicle_id>\"\n  },\n  \"time\": \"2026-07-01T08:00:00\",\n  \"liter\": 50.5,\n  \"unitPrice\": 23000,\n  \"station\": \"Petrolimex Nguyen Trai\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Fuel Logs",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/fuel-logs/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fuel-logs",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicle\": {\n    \"id\": \"<vehicle_id>\"\n  },\n  \"time\": \"2026-07-01T08:00:00\",\n  \"liter\": 50.5,\n  \"unitPrice\": 23000,\n  \"station\": \"Petrolimex Nguyen Trai\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Fuel Logs",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/fuel-logs/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fuel-logs",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Vehicle Logs",
+      "item": [
+        {
+          "name": "Get All Vehicle Logs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vehicle-logs",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicle-logs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Vehicle Logs By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vehicle-logs/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicle-logs",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Vehicle Logs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vehicle-logs",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicle-logs"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicle\": {\n    \"id\": \"<vehicle_id>\"\n  },\n  \"timeVehicleLog\": \"2026-07-01T08:00:00\",\n  \"lat\": 21.0028,\n  \"lng\": 105.808\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Vehicle Logs",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vehicle-logs/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicle-logs",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicle\": {\n    \"id\": \"<vehicle_id>\"\n  },\n  \"timeVehicleLog\": \"2026-07-01T08:00:00\",\n  \"lat\": 21.0028,\n  \"lng\": 105.808\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Vehicle Logs",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vehicle-logs/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicle-logs",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Drivers",
+      "item": [
+        {
+          "name": "Get All Drivers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/drivers",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "drivers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Drivers By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/drivers/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "drivers",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Drivers",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/drivers",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "drivers"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hireDate\": \"2024-01-01\",\n  \"urlImage\": \"\",\n  \"isActive\": true,\n  \"staff\": {\n    \"id\": \"<staff_id>\"\n  },\n  \"vehicle\": {\n    \"id\": \"<vehicle_id>\"\n  },\n  \"licenseClass\": {\n    \"id\": 1\n  }\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Drivers",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/drivers/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "drivers",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hireDate\": \"2024-01-01\",\n  \"urlImage\": \"\",\n  \"isActive\": true,\n  \"staff\": {\n    \"id\": \"<staff_id>\"\n  },\n  \"vehicle\": {\n    \"id\": \"<vehicle_id>\"\n  },\n  \"licenseClass\": {\n    \"id\": 1\n  }\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Drivers",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/drivers/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "drivers",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Licenses",
+      "item": [
+        {
+          "name": "Get All Licenses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/licenses",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "licenses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Licenses By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/licenses/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "licenses",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Licenses",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/licenses",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "licenses"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"driver\": {\n    \"id\": \"<driver_id>\"\n  },\n  \"licenseNo\": \"B2-123456\",\n  \"licenseClass\": {\n    \"id\": 2\n  },\n  \"licenseExpiry\": \"2028-01-01\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Licenses",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/licenses/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "licenses",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"driver\": {\n    \"id\": \"<driver_id>\"\n  },\n  \"licenseNo\": \"B2-123456\",\n  \"licenseClass\": {\n    \"id\": 2\n  },\n  \"licenseExpiry\": \"2028-01-01\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Licenses",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/licenses/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "licenses",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Alcohol Records",
+      "item": [
+        {
+          "name": "Get All Alcohol Records",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/alcohol-records",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "alcohol-records"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Alcohol Records By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/alcohol-records/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "alcohol-records",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Alcohol Records",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/alcohol-records",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "alcohol-records"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"driver\": {\n    \"id\": \"<driver_id>\"\n  },\n  \"measurementTime\": \"2026-07-12T08:00:00\",\n  \"alcoholLevel\": 0.0,\n  \"notes\": \"Kiem tra dinh ky truoc chuyen\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Alcohol Records",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/alcohol-records/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "alcohol-records",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"driver\": {\n    \"id\": \"<driver_id>\"\n  },\n  \"measurementTime\": \"2026-07-12T08:00:00\",\n  \"alcoholLevel\": 0.0,\n  \"notes\": \"Kiem tra dinh ky truoc chuyen\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Alcohol Records",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/alcohol-records/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "alcohol-records",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Somnolence Records",
+      "item": [
+        {
+          "name": "Get All Somnolence Records",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/somnolence-records",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "somnolence-records"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Somnolence Records By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/somnolence-records/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "somnolence-records",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Somnolence Records",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/somnolence-records",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "somnolence-records"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"driver\": {\n    \"id\": \"<driver_id>\"\n  },\n  \"recordTime\": \"2026-07-12T08:00:00\",\n  \"notes\": \"Binh thuong\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Somnolence Records",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/somnolence-records/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "somnolence-records",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"driver\": {\n    \"id\": \"<driver_id>\"\n  },\n  \"recordTime\": \"2026-07-12T08:00:00\",\n  \"notes\": \"Binh thuong\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Somnolence Records",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/somnolence-records/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "somnolence-records",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Stops",
+      "item": [
+        {
+          "name": "Get All Stops",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/stops",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "stops"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Stops By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/stops/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "stops",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Stops",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/stops",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "stops"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nameStop\": \"Ben xe My Dinh\",\n  \"address\": {\n    \"id\": \"<address_id>\"\n  },\n  \"type\": \"STATION\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Stops",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/stops/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "stops",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nameStop\": \"Ben xe My Dinh\",\n  \"address\": {\n    \"id\": \"<address_id>\"\n  },\n  \"type\": \"STATION\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Stops",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/stops/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "stops",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Routes",
+      "item": [
+        {
+          "name": "Get All Routes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/routes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "routes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Routes By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/routes/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "routes",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Routes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/routes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "routes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"R001\",\n  \"routeName\": \"Ha Noi - Hai Phong\",\n  \"distanceKm\": 120.5,\n  \"standardDurationMin\": 150,\n  \"isActive\": true,\n  \"note\": \"Tuyen chinh\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Routes",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/routes/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "routes",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"R001\",\n  \"routeName\": \"Ha Noi - Hai Phong\",\n  \"distanceKm\": 120.5,\n  \"standardDurationMin\": 150,\n  \"isActive\": true,\n  \"note\": \"Tuyen chinh\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Routes",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/routes/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "routes",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Route Stops",
+      "item": [
+        {
+          "name": "Get All Route Stops",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/route-stops",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "route-stops"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Route Stops By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/route-stops/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "route-stops",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Route Stops",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/route-stops",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "route-stops"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"route\": {\n    \"id\": \"<route_id>\"\n  },\n  \"stop\": {\n    \"id\": \"<stop_id>\"\n  },\n  \"order\": 1\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Route Stops",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/route-stops/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "route-stops",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"route\": {\n    \"id\": \"<route_id>\"\n  },\n  \"stop\": {\n    \"id\": \"<stop_id>\"\n  },\n  \"order\": 1\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Route Stops",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/route-stops/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "route-stops",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Trips",
+      "item": [
+        {
+          "name": "Get All Trips",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/trips",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "trips"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Trips By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/trips/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "trips",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Trips",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/trips",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "trips"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"route\": {\n    \"id\": \"<route_id>\"\n  },\n  \"status\": \"PLANNED\",\n  \"plannedStartTime\": \"2026-07-12T06:00:00\",\n  \"plannedEndTime\": \"2026-07-12T09:00:00\",\n  \"currentOrder\": 0\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Trips",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/trips/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "trips",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"route\": {\n    \"id\": \"<route_id>\"\n  },\n  \"status\": \"PLANNED\",\n  \"plannedStartTime\": \"2026-07-12T06:00:00\",\n  \"plannedEndTime\": \"2026-07-12T09:00:00\",\n  \"currentOrder\": 0\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Trips",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/trips/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "trips",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Trip Progress",
+      "item": [
+        {
+          "name": "Get All Trip Progress",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/trip-progress",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "trip-progress"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Trip Progress By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/trip-progress/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "trip-progress",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Trip Progress",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/trip-progress",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "trip-progress"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"trip\": {\n    \"id\": \"<trip_id>\"\n  },\n  \"order\": 1,\n  \"arrive\": \"2026-07-12T06:30:00\",\n  \"leave\": \"2026-07-12T06:40:00\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Trip Progress",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/trip-progress/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "trip-progress",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"trip\": {\n    \"id\": \"<trip_id>\"\n  },\n  \"order\": 1,\n  \"arrive\": \"2026-07-12T06:30:00\",\n  \"leave\": \"2026-07-12T06:40:00\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Trip Progress",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/trip-progress/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "trip-progress",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Assignments",
+      "item": [
+        {
+          "name": "Get All Assignments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/assignments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "assignments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Assignments By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/assignments/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "assignments",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Assignments",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/assignments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "assignments"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assignmentAt\": \"2026-07-12T05:00:00\",\n  \"trip\": {\n    \"id\": \"<trip_id>\"\n  },\n  \"account\": {\n    \"id\": \"<account_id>\"\n  },\n  \"driver\": {\n    \"id\": \"<driver_id>\"\n  }\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Assignments",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/assignments/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "assignments",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assignmentAt\": \"2026-07-12T05:00:00\",\n  \"trip\": {\n    \"id\": \"<trip_id>\"\n  },\n  \"account\": {\n    \"id\": \"<account_id>\"\n  },\n  \"driver\": {\n    \"id\": \"<driver_id>\"\n  }\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Assignments",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/assignments/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "assignments",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Incidents",
+      "item": [
+        {
+          "name": "Get All Incidents",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/incidents",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "incidents"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Incidents By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/incidents/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "incidents",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Incidents",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/incidents",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "incidents"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"trip\": {\n    \"id\": \"<trip_id>\"\n  },\n  \"timeIncident\": \"2026-07-12T07:00:00\",\n  \"type\": \"BREAKDOWN\",\n  \"description\": \"Hong lop xe\",\n  \"severity\": \"MEDIUM\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Incidents",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/incidents/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "incidents",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"trip\": {\n    \"id\": \"<trip_id>\"\n  },\n  \"timeIncident\": \"2026-07-12T07:00:00\",\n  \"type\": \"BREAKDOWN\",\n  \"description\": \"Hong lop xe\",\n  \"severity\": \"MEDIUM\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Incidents",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/incidents/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "incidents",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Violations",
+      "item": [
+        {
+          "name": "Get All Violations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/violations",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "violations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Violations By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/violations/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "violations",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Violations",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/violations",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "violations"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"driver\": {\n    \"id\": \"<driver_id>\"\n  },\n  \"incident\": {\n    \"id\": \"<incident_id>\"\n  },\n  \"account\": {\n    \"id\": \"<account_id>\"\n  },\n  \"timeViolation\": \"2026-07-12T07:05:00\",\n  \"type\": \"SPEEDING\",\n  \"penalty\": 200000,\n  \"note\": \"Vuot toc do cho phep 20km/h\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Violations",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/violations/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "violations",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"driver\": {\n    \"id\": \"<driver_id>\"\n  },\n  \"incident\": {\n    \"id\": \"<incident_id>\"\n  },\n  \"account\": {\n    \"id\": \"<account_id>\"\n  },\n  \"timeViolation\": \"2026-07-12T07:05:00\",\n  \"type\": \"SPEEDING\",\n  \"penalty\": 200000,\n  \"note\": \"Vuot toc do cho phep 20km/h\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Violations",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/violations/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "violations",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Firmware",
+      "item": [
+        {
+          "name": "Get All Firmware",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/firmware",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "firmware"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Firmware By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/firmware/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "firmware",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Firmware",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/firmware",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "firmware"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://storage.example.com/firmware/v1.0.bin\",\n  \"description\": \"Firmware v1.0 - ban dau\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Firmware",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/firmware/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "firmware",
+                ":id"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://storage.example.com/firmware/v1.0.bin\",\n  \"description\": \"Firmware v1.0 - ban dau\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Firmware",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/firmware/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "firmware",
+                ":id"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
